@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* 인쇄용 설정 */
+@media print {
+  /* 브라우저가 넣는 페이지 여백 최소화 */
+  @page {
+    size: A4 portrait;
+    margin: 0; /* 필요하면 5mm 정도로 바꿔도 됨: margin: 5mm; */
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  /* Next 레이아웃 쪽 여백도 제거 */
+  body > div {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;   /* ⭐ 페이지 자체의 여백 제거 */
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: white;
+  }
+}
